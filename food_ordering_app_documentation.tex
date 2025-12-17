@@ -1,0 +1,1234 @@
+\documentclass[11pt,a4paper,openany]{book}
+
+% ========================================
+% PACKAGES
+% ========================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{fontawesome5}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{quoting}
+
+% TikZ Libraries
+\usetikzlibrary{shapes.geometric, arrows, positioning, fit, backgrounds, shadows, calc}
+
+% ========================================
+% COLOR DEFINITIONS
+% ========================================
+\definecolor{primarynavy}{RGB}{25,55,109}
+\definecolor{secondaryteal}{RGB}{0,150,136}
+\definecolor{accentorange}{RGB}{255,152,0}
+\definecolor{darkgray}{RGB}{66,66,66}
+\definecolor{lightgray}{RGB}{245,245,245}
+\definecolor{mediumgray}{RGB}{189,189,189}
+\definecolor{successgreen}{RGB}{76,175,80}
+\definecolor{warningred}{RGB}{244,67,54}
+\definecolor{codebg}{RGB}{248,248,248}
+\definecolor{reactblue}{RGB}{97,218,251}
+\definecolor{appwritepink}{RGB}{240,46,101}
+
+% ========================================
+% PAGE LAYOUT
+% ========================================
+\geometry{
+    a4paper,
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm,
+    headheight=15pt
+}
+
+% ========================================
+% FONTS & TYPOGRAPHY
+% ========================================
+\usepackage{lmodern}
+
+% ========================================
+% CHAPTER & SECTION STYLING
+% ========================================
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{primarynavy}}
+  {\filleft\Huge\color{secondaryteal}\chaptertitlename~\thechapter}
+  {1ex}
+  {\titlerule\vspace{1ex}\filleft}
+  [\vspace{1ex}\titlerule]
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{primarynavy}}
+  {\thesection}{1em}{}
+
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{secondaryteal}}
+  {\thesubsection}{1em}{}
+
+% ========================================
+% HEADER & FOOTER
+% ========================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\thepage}
+\fancyhead[RE]{\leftmark}
+\fancyhead[LO]{\rightmark}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot{}
+
+% ========================================
+% HYPERLINK SETUP
+% ========================================
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primarynavy,
+    filecolor=secondaryteal,
+    urlcolor=secondaryteal,
+    citecolor=primarynavy,
+    pdftitle={Fast Food Ordering Application Documentation},
+    pdfauthor={Mausam Kar},
+}
+
+% ========================================
+% CODE LISTING CONFIGURATION
+% ========================================
+\lstset{
+    basicstyle=\ttfamily\small,
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{mediumgray},
+    breaklines=true,
+    captionpos=b,
+    numbers=left,
+    numberstyle=\tiny\color{darkgray},
+    keywordstyle=\color{primarynavy}\bfseries,
+    commentstyle=\color{successgreen},
+    stringstyle=\color{warningred},
+    showstringspaces=false,
+    tabsize=2
+}
+
+% ========================================
+% CUSTOM BOXES
+% ========================================
+\tcbuselibrary{skins,breakable}
+
+% Definition Box
+\newtcolorbox{definitionbox}[1][]{
+    colback=secondaryteal!5,
+    colframe=secondaryteal,
+    fonttitle=\bfseries,
+    title={\faBook~Definition},
+    breakable,
+    #1
+}
+
+% Key Point Box
+\newtcolorbox{keypointbox}[1][]{
+    colback=accentorange!5,
+    colframe=accentorange,
+    fonttitle=\bfseries,
+    title={\faLightbulb~Key Point},
+    breakable,
+    #1
+}
+
+% Note Box
+\newtcolorbox{notebox}[1][]{
+    colback=lightgray,
+    colframe=darkgray,
+    fonttitle=\bfseries,
+    title={\faInfoCircle~Note},
+    breakable,
+    #1
+}
+
+% Warning Box
+\newtcolorbox{warningbox}[1][]{
+    colback=warningred!5,
+    colframe=warningred,
+    fonttitle=\bfseries,
+    title={\faExclamationTriangle~Warning},
+    breakable,
+    #1
+}
+
+% Success Box
+\newtcolorbox{successbox}[1][]{
+    colback=successgreen!5,
+    colframe=successgreen,
+    fonttitle=\bfseries,
+    title={\faCheckCircle~Success},
+    breakable,
+    #1
+}
+
+% ========================================
+% DOCUMENT BEGIN
+% ========================================
+\begin{document}
+
+% ========================================
+% TITLE PAGE
+% ========================================
+\begin{titlepage}
+    \begin{tikzpicture}[remember picture,overlay]
+        % Background gradient rectangles
+        \fill[primarynavy] (current page.north west) rectangle ([yshift=-8cm]current page.north east);
+        \fill[secondaryteal] ([yshift=-8cm]current page.north west) rectangle ([yshift=-12cm]current page.north east);
+        
+        % Decorative circles
+        \fill[white,opacity=0.1] ([xshift=-2cm,yshift=-3cm]current page.north east) circle (3cm);
+        \fill[white,opacity=0.1] ([xshift=3cm,yshift=-10cm]current page.north west) circle (2.5cm);
+        
+        % Title content
+        \node[anchor=north,text width=\paperwidth,align=center,yshift=-4cm] at (current page.north) {
+            \color{white}
+            {\fontsize{48}{58}\selectfont\bfseries Fast Food}\\[0.5cm]
+            {\fontsize{48}{58}\selectfont\bfseries Ordering Application}\\[1cm]
+            {\fontsize{20}{24}\selectfont A Modern React Native Food Delivery Mobile App}
+        };
+        
+        % Technology badges
+        \node[anchor=center,yshift=-11cm] at (current page.center) {
+            \begin{tikzpicture}
+                \node[rounded corners,fill=reactblue,text=white,font=\bfseries,inner sep=8pt] at (0,0) {React Native 0.81.5};
+                \node[rounded corners,fill=appwritepink,text=white,font=\bfseries,inner sep=8pt] at (4,0) {Appwrite Backend};
+                \node[rounded corners,fill=primarynavy,text=white,font=\bfseries,inner sep=8pt] at (8,0) {TypeScript 5.8.3};
+            \end{tikzpicture}
+        };
+        
+        % Author information
+        \node[anchor=south,yshift=4cm] at (current page.south) {
+            {\fontsize{24}{28}\selectfont\bfseries\color{primarynavy} Mausam Kar}\\[0.3cm]
+            {\fontsize{14}{16}\selectfont\color{darkgray} Technical Documentation}\\[0.2cm]
+            {\fontsize{12}{14}\selectfont\color{darkgray} \today}
+        };
+        
+        % Bottom accent bar
+        \fill[accentorange] (current page.south west) rectangle ([yshift=2cm]current page.south east);
+    \end{tikzpicture}
+\end{titlepage}
+
+% ========================================
+% TABLE OF CONTENTS
+% ========================================
+\tableofcontents
+\cleardoublepage
+
+% ========================================
+% CHAPTER 1: OVERVIEW
+% ========================================
+\chapter{Overview}
+
+\section{Introduction}
+
+The \textbf{Fast Food Ordering Application} is a cross-platform mobile application that enables users to browse menus, customize their orders, manage their cart, and complete purchases with an intuitive and modern interface. Built with React Native and powered by Appwrite for backend services, this app demonstrates best practices in mobile development including state management, authentication, and real-time data synchronization.
+
+\begin{keypointbox}
+This application showcases a production-ready architecture combining modern frontend frameworks with robust backend-as-a-service (BaaS) solutions, making it an excellent reference for enterprise-grade mobile applications.
+\end{keypointbox}
+
+\section{Key Highlights}
+
+The application offers several compelling features that distinguish it from basic food ordering platforms:
+
+\begin{itemize}[leftmargin=*]
+    \item \faKey~\textbf{Secure Authentication} -- Email/password authentication with Appwrite
+    \item \faBullseye~\textbf{Dynamic Menu} -- Real-time menu browsing with categories and search
+    \item \faShoppingCart~\textbf{Smart Cart Management} -- Advanced cart with customizations support
+    \item \faPaintBrush~\textbf{Modern UI/UX} -- Built with NativeWind (TailwindCSS for React Native)
+    \item \faDatabase~\textbf{State Management} -- Efficient state handling with Zustand
+    \item \faSearch~\textbf{Advanced Search \& Filtering} -- Find your favorite food quickly
+    \item \faUser~\textbf{User Profiles} -- Manage personal information and preferences
+    \item \faMobile~\textbf{Cross-Platform} -- Runs on iOS, Android, and Web
+\end{itemize}
+
+\section{Application Architecture}
+
+The application follows a modern three-tier architecture pattern, separating concerns between presentation, business logic, and data layers.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=1.5cm,
+    box/.style={rectangle, rounded corners, draw=primarynavy, fill=primarynavy!10, thick, minimum width=3cm, minimum height=1cm, text centered, font=\small\bfseries},
+    service/.style={rectangle, rounded corners, draw=appwritepink, fill=appwritepink!10, thick, minimum width=2.8cm, minimum height=0.9cm, text centered, font=\small},
+    data/.style={cylinder, shape border rotate=90, draw=secondaryteal, fill=secondaryteal!10, thick, minimum width=2.5cm, minimum height=0.8cm, text centered, font=\small},
+    arrow/.style={->,>=stealth,thick,color=darkgray}
+]
+
+% Mobile Application Layer
+\node[box] (app) at (0,0) {React Native App};
+\node[box, below=0.5cm of app] (router) {Expo Router};
+\node[box, below=0.5cm of router] (ui) {UI Components};
+\node[box, below=0.5cm of ui] (state) {Zustand State};
+
+% Backend Services Layer
+\node[service, right=4cm of app, yshift=-1cm] (auth) {Auth Service};
+\node[service, below=0.3cm of auth] (database) {Database Service};
+\node[service, below=0.3cm of database] (storage) {Storage Service};
+\node[service, below=0.3cm of storage] (avatar) {Avatar Service};
+
+% Data Layer
+\node[data, right=3.5cm of auth, yshift=-1.5cm] (users) {Users};
+\node[data, below=0.3cm of users] (menu) {Menu};
+\node[data, below=0.3cm of menu] (categories) {Categories};
+\node[data, below=0.3cm of categories] (custom) {Customizations};
+
+% Connections
+\draw[arrow] (app) -- (router);
+\draw[arrow] (router) -- (ui);
+\draw[arrow] (ui) -- (state);
+\draw[arrow] (app) -| (auth);
+\draw[arrow] (app) -| (database);
+\draw[arrow] (app) -| (storage);
+\draw[arrow] (app) -| (avatar);
+\draw[arrow] (auth) -- (users);
+\draw[arrow] (database) -- (users);
+\draw[arrow] (database) -- (menu);
+\draw[arrow] (database) -- (categories);
+\draw[arrow] (database) -- (custom);
+
+% Labels
+\node[above=0.3cm of app, font=\bfseries\small, color=primarynavy] {Mobile Application};
+\node[above=0.3cm of auth, font=\bfseries\small, color=appwritepink] {Appwrite Backend};
+\node[above=0.3cm of users, font=\bfseries\small, color=secondaryteal] {Data Layer};
+
+\end{tikzpicture}
+\caption{High-Level System Architecture}
+\end{figure}
+
+\begin{notebox}
+The architecture leverages Appwrite's Backend-as-a-Service model, eliminating the need for custom backend development while maintaining security and scalability.
+\end{notebox}
+
+% ========================================
+% CHAPTER 2: FEATURES
+% ========================================
+\chapter{Features}
+
+\section{Authentication System}
+
+The application implements a robust authentication system using Appwrite's built-in security features.
+
+\subsection{Sign Up}
+
+Users can create new accounts with email and password authentication. The system automatically generates personalized avatars based on user initials.
+
+\begin{definitionbox}[title={\faBook~Authentication Flow}]
+The authentication process follows OAuth 2.0 standards with session-based token management. User credentials are securely hashed using bcrypt before storage, and sessions are maintained with JWT tokens.
+\end{definitionbox}
+
+\subsection{Sign In}
+
+Secure login with session management ensures users remain authenticated across app restarts. Sessions are persisted locally using secure storage mechanisms.
+
+\subsection{Persistent Sessions}
+
+The application maintains user sessions across app restarts, providing a seamless experience without requiring repeated logins.
+
+\section{Menu \& Food Items}
+
+\subsection{Category Browsing}
+
+Users can browse food items organized by categories including:
+
+\begin{itemize}[leftmargin=*]
+    \item \faBurger~Burgers
+    \item \faPizzaSlice~Pizza
+    \item \faLeaf~Salads
+    \item \faCoffee~Drinks
+    \item \faUtensils~Sides
+\end{itemize}
+
+\subsection{Search Functionality}
+
+Real-time search with debouncing ensures optimal performance while providing instant results as users type.
+
+\subsection{Item Details}
+
+Each menu item displays comprehensive information:
+
+\begin{itemize}[leftmargin=*]
+    \item Nutritional information (calories, protein content)
+    \item User ratings and reviews
+    \item Detailed descriptions
+    \item High-quality food imagery
+\end{itemize}
+
+\section{Shopping Cart}
+
+\subsection{Add to Cart}
+
+Users can add items to their cart with optional customizations such as toppings, extras, and portion sizes.
+
+\begin{keypointbox}
+The cart system uses Zustand for state management, providing lightning-fast updates and persistence without prop drilling.
+\end{keypointbox}
+
+\subsection{Quantity Management}
+
+Intuitive controls allow users to increase or decrease item quantities with automatic price recalculation.
+
+\subsection{Customization Support}
+
+Advanced customization options enable users to personalize their orders:
+
+\begin{itemize}[leftmargin=*]
+    \item Additional toppings
+    \item Extra ingredients
+    \item Size modifications
+    \item Special instructions
+\end{itemize}
+
+\subsection{Price Calculation}
+
+The system automatically calculates total prices including all customizations and quantity multipliers.
+
+\section{User Profile Management}
+
+\subsection{Profile Information}
+
+Users can view and manage their account details including:
+
+\begin{itemize}[leftmargin=*]
+    \item Personal information
+    \item Contact details
+    \item Personalized avatars
+    \item Order history
+\end{itemize}
+
+\subsection{Account Management}
+
+Comprehensive account management features allow users to edit profile information and manage preferences.
+
+\subsection{Secure Logout}
+
+Proper session termination ensures security when users log out of the application.
+
+% ========================================
+% CHAPTER 3: TECHNOLOGY STACK
+% ========================================
+\chapter{Technology Stack}
+
+\section{Frontend Technologies}
+
+The application utilizes cutting-edge frontend technologies to deliver a smooth, responsive user experience.
+
+\begin{table}[H]
+\centering
+\caption{Frontend Technology Stack}
+\begin{tabularx}{\textwidth}{l c X}
+\toprule
+\textbf{Technology} & \textbf{Version} & \textbf{Purpose} \\
+\midrule
+React Native & 0.81.5 & Cross-platform mobile framework \\
+Expo & 54.0.29 & Development platform and tooling \\
+TypeScript & 5.8.3 & Type-safe JavaScript \\
+NativeWind & 4.1.23 & TailwindCSS for React Native \\
+Expo Router & 6.0.19 & File-based navigation \\
+React Navigation & 7.1.6 & Navigation infrastructure \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Backend \& Services}
+
+Appwrite serves as the primary backend-as-a-service, providing comprehensive backend functionality.
+
+\begin{table}[H]
+\centering
+\caption{Backend Services}
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Service} & \textbf{Purpose} \\
+\midrule
+Appwrite & Backend-as-a-Service (BaaS) platform \\
+Appwrite Account & User authentication and session management \\
+Appwrite Databases & NoSQL document database \\
+Appwrite Storage & File storage for images and assets \\
+Appwrite Avatars & Dynamic avatar generation \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{keypointbox}
+Appwrite eliminates the need for custom backend development, allowing developers to focus on building exceptional user experiences while maintaining enterprise-grade security and scalability.
+\end{keypointbox}
+
+\section{State Management \& Libraries}
+
+\begin{table}[H]
+\centering
+\caption{State Management Libraries}
+\begin{tabularx}{\textwidth}{l c X}
+\toprule
+\textbf{Library} & \textbf{Version} & \textbf{Purpose} \\
+\midrule
+Zustand & 5.0.6 & Lightweight state management \\
+React Native Reanimated & 3.15.5 & Advanced animations \\
+Expo Image & 3.0.11 & Optimized image component \\
+use-debounce & 10.0.5 & Debounced values and callbacks \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Development Tools}
+
+\begin{table}[H]
+\centering
+\caption{Development Toolchain}
+\begin{tabularx}{\textwidth}{l c X}
+\toprule
+\textbf{Tool} & \textbf{Version} & \textbf{Purpose} \\
+\midrule
+ESLint & 9.25.0 & Code linting and quality assurance \\
+Prettier & Latest & Automated code formatting \\
+TailwindCSS & 3.4.17 & Utility-first CSS framework \\
+Sentry & 7.2.0 & Error monitoring and tracking \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ========================================
+% CHAPTER 4: APPLICATION WORKFLOW
+% ========================================
+\chapter{Application Workflow}
+
+\section{User Journey}
+
+This chapter outlines the complete user journey through the application, from initial launch to order completion.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=1.2cm and 1.5cm,
+    start/.style={rectangle, rounded corners, draw=successgreen, fill=successgreen!20, thick, minimum width=2.5cm, minimum height=0.8cm, font=\small\bfseries},
+    process/.style={rectangle, rounded corners, draw=primarynavy, fill=primarynavy!10, thick, minimum width=2.5cm, minimum height=0.8cm, font=\small},
+    decision/.style={diamond, draw=accentorange, fill=accentorange!10, thick, minimum width=2cm, minimum height=1cm, font=\tiny, text width=1.5cm, text centered},
+    end/.style={rectangle, rounded corners, draw=warningred, fill=warningred!20, thick, minimum width=2.5cm, minimum height=0.8cm, font=\small\bfseries},
+    arrow/.style={->,>=stealth,thick}
+]
+
+% Flow diagram
+\node[start] (start) {App Launch};
+\node[decision, below=of start] (auth) {Authenticated?};
+\node[process, below left=of auth] (login) {Login Screen};
+\node[process, below right=of auth] (home) {Home Screen};
+\node[process, below=of login, xshift=-1cm] (signup) {Sign Up};
+\node[process, below=of login, xshift=1cm] (signin) {Sign In};
+\node[process, below=of home] (browse) {Browse Menu};
+\node[process, below=of browse] (item) {View Item};
+\node[process, below=of item] (custom) {Customize};
+\node[process, below=of custom] (addcart) {Add to Cart};
+\node[process, right=of addcart, xshift=1cm] (viewcart) {View Cart};
+\node[end, below=of viewcart] (checkout) {Checkout};
+
+% Arrows
+\draw[arrow] (start) -- (auth);
+\draw[arrow] (auth) -- node[left,font=\tiny] {No} (login);
+\draw[arrow] (auth) -- node[right,font=\tiny] {Yes} (home);
+\draw[arrow] (login) -- (signup);
+\draw[arrow] (login) -- (signin);
+\draw[arrow] (signup) |- (home);
+\draw[arrow] (signin) |- (home);
+\draw[arrow] (home) -- (browse);
+\draw[arrow] (browse) -- (item);
+\draw[arrow] (item) -- (custom);
+\draw[arrow] (custom) -- (addcart);
+\draw[arrow] (addcart) -- (viewcart);
+\draw[arrow] (viewcart) -- (checkout);
+
+\end{tikzpicture}
+\caption{Simplified Application Flow}
+\end{figure}
+
+\section{Authentication Flow}
+
+\subsection{New User Registration}
+
+\begin{enumerate}[leftmargin=*]
+    \item User launches the application
+    \item System checks for existing session
+    \item User selects "Create Account"
+    \item User provides required information:
+    \begin{itemize}
+        \item Full name
+        \item Email address
+        \item Password (minimum 8 characters)
+    \end{itemize}
+    \item System validates input
+    \item Account is created in Appwrite
+    \item Avatar is automatically generated
+    \item User is logged in and redirected to home screen
+\end{enumerate}
+
+\subsection{Existing User Login}
+
+\begin{enumerate}[leftmargin=*]
+    \item User enters email and password
+    \item System authenticates credentials with Appwrite
+    \item Session token is generated and stored
+    \item User is redirected to home screen
+\end{enumerate}
+
+\begin{notebox}
+Sessions persist across app restarts, eliminating the need for repeated authentication unless explicitly logged out.
+\end{notebox}
+
+\section{Shopping Workflow}
+
+\subsection{Menu Browsing}
+
+Users can explore the menu through multiple discovery methods:
+
+\begin{definitionbox}[title={\faBook~Discovery Mechanisms}]
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Category Filtering} -- Browse by food type
+    \item \textbf{Real-time Search} -- Find specific items
+    \item \textbf{Featured Items} -- Highlighted recommendations
+\end{itemize}
+\end{definitionbox}
+
+\subsection{Order Customization}
+
+The customization workflow allows for detailed personalization:
+
+\begin{enumerate}[leftmargin=*]
+    \item User selects a menu item
+    \item Item details are displayed
+    \item Available customizations are presented
+    \item User selects desired options
+    \item Price is updated in real-time
+    \item User adds item to cart
+\end{enumerate}
+
+\subsection{Cart Management}
+
+The cart provides comprehensive management capabilities:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Quantity Adjustment} -- Increase/decrease quantities
+    \item \textbf{Item Removal} -- Remove unwanted items
+    \item \textbf{Price Calculation} -- Automatic total computation
+    \item \textbf{Customization Review} -- View selected options
+\end{itemize}
+
+% ========================================
+% CHAPTER 5: DATABASE DESIGN
+% ========================================
+\chapter{Database Design}
+
+\section{Schema Overview}
+
+The application uses a NoSQL document-based database provided by Appwrite, organized into four primary collections.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    entity/.style={rectangle, draw=primarynavy, fill=primarynavy!10, thick, minimum width=3.5cm, minimum height=0.8cm, font=\small\bfseries},
+    attribute/.style={rectangle, draw=darkgray, fill=white, minimum width=3.3cm, minimum height=0.6cm, font=\scriptsize},
+    relation/.style={->,>=stealth,thick,color=secondaryteal}
+]
+
+% Entities
+\node[entity] (users) at (0,0) {USERS};
+\node[attribute, below=0.1cm of users] (u1) {id: String (PK)};
+\node[attribute, below=0.05cm of u1] (u2) {accountId: String};
+\node[attribute, below=0.05cm of u2] (u3) {name: String};
+\node[attribute, below=0.05cm of u3] (u4) {email: Email};
+\node[attribute, below=0.05cm of u4] (u5) {avatar: URL};
+
+\node[entity] (menu) at (7,0) {MENU};
+\node[attribute, below=0.1cm of menu] (m1) {id: String (PK)};
+\node[attribute, below=0.05cm of m1] (m2) {name: String};
+\node[attribute, below=0.05cm of m2] (m3) {price: Decimal};
+\node[attribute, below=0.05cm of m3] (m4) {image\_url: URL};
+\node[attribute, below=0.05cm of m4] (m5) {description: String};
+\node[attribute, below=0.05cm of m5] (m6) {calories: Integer};
+\node[attribute, below=0.05cm of m6] (m7) {protein: Integer};
+\node[attribute, below=0.05cm of m7] (m8) {rating: Decimal};
+\node[attribute, below=0.05cm of m8] (m9) {categories: Array};
+
+\node[entity] (categories) at (0,-7) {CATEGORIES};
+\node[attribute, below=0.1cm of categories] (c1) {id: String (PK)};
+\node[attribute, below=0.05cm of c1] (c2) {name: String};
+\node[attribute, below=0.05cm of c2] (c3) {description: String};
+
+\node[entity] (custom) at (7,-7) {CUSTOMIZATIONS};
+\node[attribute, below=0.1cm of custom] (cu1) {id: String (PK)};
+\node[attribute, below=0.05cm of cu1] (cu2) {name: String};
+\node[attribute, below=0.05cm of cu2] (cu3) {price: Decimal};
+\node[attribute, below=0.05cm of cu3] (cu4) {type: String};
+
+% Relations
+\draw[relation] (menu) -- node[above,font=\tiny,sloped] {belongs to} (categories);
+\draw[relation] (menu) -- node[above,font=\tiny,sloped] {has} (custom);
+
+\end{tikzpicture}
+\caption{Database Entity Relationship Diagram}
+\end{figure}
+
+\section{Collection Details}
+
+\subsection{Users Collection}
+
+Stores user account information and authentication details.
+
+\begin{table}[H]
+\centering
+\caption{Users Collection Schema}
+\begin{tabularx}{\textwidth}{l l c X}
+\toprule
+\textbf{Attribute} & \textbf{Type} & \textbf{Required} & \textbf{Description} \\
+\midrule
+id & String & Yes & Unique user identifier \\
+accountId & String & Yes & Appwrite account reference \\
+name & String & Yes & User's full name \\
+email & Email & Yes & User's email address \\
+avatar & URL & No & Profile avatar URL \\
+createdAt & DateTime & Yes & Account creation timestamp \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Menu Collection}
+
+Contains all food items available for ordering.
+
+\begin{table}[H]
+\centering
+\caption{Menu Collection Schema}
+\begin{tabularx}{\textwidth}{l l c X}
+\toprule
+\textbf{Attribute} & \textbf{Type} & \textbf{Required} & \textbf{Description} \\
+\midrule
+id & String & Yes & Unique menu item identifier \\
+name & String & Yes & Item name \\
+price & Decimal & Yes & Base price \\
+image\_url & URL & Yes & Food item image \\
+description & String & No & Item description \\
+calories & Integer & No & Calorie content \\
+protein & Integer & No & Protein content (grams) \\
+rating & Decimal & No & Average user rating \\
+type & String & No & Food type classification \\
+categories & Array & No & Associated category IDs \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Categories Collection}
+
+Organizes menu items into logical groupings.
+
+\begin{table}[H]
+\centering
+\caption{Categories Collection Schema}
+\begin{tabularx}{\textwidth}{l l c X}
+\toprule
+\textbf{Attribute} & \textbf{Type} & \textbf{Required} & \textbf{Description} \\
+\midrule
+id & String & Yes & Unique category identifier \\
+name & String & Yes & Category name \\
+description & String & No & Category description \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Customizations Collection}
+
+Stores available customization options for menu items.
+
+\begin{table}[H]
+\centering
+\caption{Customizations Collection Schema}
+\begin{tabularx}{\textwidth}{l l c X}
+\toprule
+\textbf{Attribute} & \textbf{Type} & \textbf{Required} & \textbf{Description} \\
+\midrule
+id & String & Yes & Unique customization identifier \\
+name & String & Yes & Customization name \\
+price & Decimal & Yes & Additional cost \\
+type & String & Yes & Customization type \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ========================================
+% CHAPTER 6: INSTALLATION & SETUP
+% ========================================
+\chapter{Installation \& Setup}
+
+\section{Prerequisites}
+
+Before installing the application, ensure your development environment meets the following requirements:
+
+\begin{table}[H]
+\centering
+\caption{System Requirements}
+\begin{tabularx}{\textwidth}{l c X}
+\toprule
+\textbf{Requirement} & \textbf{Version} & \textbf{Notes} \\
+\midrule
+Node.js & $\geq$ 18.x & JavaScript runtime \\
+npm & $\geq$ 9.x & Comes bundled with Node.js \\
+Expo CLI & Latest & Install globally \\
+Git & Latest & Version control \\
+Appwrite Account & -- & Free tier available \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Development Environment Setup}
+
+\subsection{Option 1: Physical Device}
+
+\begin{enumerate}[leftmargin=*]
+    \item Install Expo Go application on iOS or Android device
+    \item Ensure device is connected to the same network as development machine
+    \item Enable developer mode on the device
+\end{enumerate}
+
+\subsection{Option 2: Emulator/Simulator}
+
+\textbf{For iOS Development (macOS only):}
+\begin{itemize}[leftmargin=*]
+    \item Install Xcode from the Mac App Store
+    \item Install iOS Simulator
+    \item Configure Xcode Command Line Tools
+\end{itemize}
+
+\textbf{For Android Development:}
+\begin{itemize}[leftmargin=*]
+    \item Install Android Studio
+    \item Configure Android Virtual Device (AVD)
+    \item Set up Android SDK and platform tools
+\end{itemize}
+
+\section{Installation Steps}
+
+\subsection{Step 1: Clone Repository}
+
+\begin{lstlisting}[language=bash]
+git clone <repository-url>
+cd food_ordering-main
+\end{lstlisting}
+
+\subsection{Step 2: Install Dependencies}
+
+\begin{lstlisting}[language=bash]
+npm install
+\end{lstlisting}
+
+\begin{notebox}
+The installation process may take several minutes depending on your internet connection speed and system performance.
+\end{notebox}
+
+\subsection{Step 3: Configure Appwrite Backend}
+
+\subsubsection{Create Appwrite Project}
+
+\begin{enumerate}[leftmargin=*]
+    \item Navigate to \href{https://cloud.appwrite.io/}{Appwrite Console}
+    \item Create a new project
+    \item Copy the \textbf{Project ID} for later use
+\end{enumerate}
+
+\subsubsection{Create Database}
+
+\begin{enumerate}[leftmargin=*]
+    \item Go to Databases section
+    \item Create a new database named "food\_ordering"
+    \item Copy the \textbf{Database ID}
+\end{enumerate}
+
+\subsubsection{Create Collections}
+
+Create the following collections with specified attributes and permissions:
+
+\begin{warningbox}
+Ensure all permissions are properly configured for "Any" role with Read, Create, and Update permissions. Failure to set correct permissions will result in 401 Unauthorized errors.
+\end{warningbox}
+
+\subsubsection{Enable Authentication}
+
+\begin{enumerate}[leftmargin=*]
+    \item Navigate to Auth $\rightarrow$ Settings
+    \item Enable \textbf{Email/Password} authentication method
+    \item Configure password policies as needed
+\end{enumerate}
+
+\subsection{Step 4: Environment Configuration}
+
+Create a \texttt{.env} file in the project root:
+
+\begin{lstlisting}[language=bash]
+# Appwrite Configuration
+EXPO_PUBLIC_APPWRITE_PROJECT_ID=your_project_id
+EXPO_PUBLIC_APPWRITE_ENDPOINT=https://cloud.appwrite.io/v1
+EXPO_PUBLIC_APPWRITE_DATABASE_ID=your_database_id
+EXPO_PUBLIC_APPWRITE_BUCKET_ID=your_bucket_id
+
+# Collection IDs
+EXPO_PUBLIC_APPWRITE_USER_COLLECTION_ID=users
+EXPO_PUBLIC_APPWRITE_CATEGORIES_COLLECTION_ID=categories
+EXPO_PUBLIC_APPWRITE_MENU_COLLECTION_ID=menu
+EXPO_PUBLIC_APPWRITE_CUSTOMIZATIONS_COLLECTION_ID=customizations
+\end{lstlisting}
+
+\subsection{Step 5: Database Seeding (Optional)}
+
+Populate the database with sample data:
+
+\begin{lstlisting}[language=bash]
+npm run seed
+\end{lstlisting}
+
+This creates:
+\begin{itemize}[leftmargin=*]
+    \item Sample food categories
+    \item Menu items with nutritional information
+    \item Customization options
+\end{itemize}
+
+\subsection{Step 6: Start Development Server}
+
+\begin{lstlisting}[language=bash]
+npm start
+\end{lstlisting}
+
+Platform-specific commands:
+
+\begin{lstlisting}[language=bash]
+npm run android    # Launch on Android
+npm run ios        # Launch on iOS
+npm run web        # Launch on Web
+\end{lstlisting}
+
+\begin{successbox}
+If the development server starts successfully, you'll see a QR code in the terminal. Scan this with Expo Go to launch the application on your device.
+\end{successbox}
+
+% ========================================
+% CHAPTER 7: USAGE GUIDE
+% ========================================
+\chapter{Usage Guide}
+
+\section{User Authentication}
+
+\subsection{Creating a New Account}
+
+\begin{enumerate}[leftmargin=*]
+    \item Launch the application
+    \item Tap on "Create Account" button
+    \item Fill in required information:
+    \begin{itemize}
+        \item Full Name
+        \item Email Address
+        \item Password (minimum 8 characters)
+    \end{itemize}
+    \item Tap "Sign Up" to create account
+    \item System automatically logs you in and redirects to home screen
+\end{enumerate}
+
+\subsection{Signing In}
+
+\begin{enumerate}[leftmargin=*]
+    \item Enter your registered email address
+    \item Enter your password
+    \item Tap "Sign In" button
+    \item Access granted to main application
+\end{enumerate}
+
+\section{Browsing the Menu}
+
+The home screen displays all available menu items with multiple browsing options:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Category Filters} -- Filter by food type (All, Burgers, Pizza, Salads, Drinks, Sides)
+    \item \textbf{Search Functionality} -- Real-time search as you type
+    \item \textbf{Item Cards} -- Tap any item to view detailed information
+\end{itemize}
+
+\section{Searching for Food}
+
+\begin{enumerate}[leftmargin=*]
+    \item Navigate to the Search tab
+    \item Enter food name in the search bar
+    \item Results update automatically
+    \item Optionally apply category filters
+    \item Tap on desired item for details
+\end{enumerate}
+
+\begin{keypointbox}
+The search functionality uses debouncing to optimize performance, ensuring smooth operation even with large menus.
+\end{keypointbox}
+
+\section{Adding Items to Cart}
+
+\begin{enumerate}[leftmargin=*]
+    \item Select a menu item from browse or search
+    \item Review item details and nutritional information
+    \item Choose desired customizations (if available):
+    \begin{itemize}
+        \item Additional toppings
+        \item Extra ingredients
+        \item Size modifications
+    \end{itemize}
+    \item Tap "Add to Cart" button
+    \item Item appears in cart with quantity of 1
+\end{enumerate}
+
+\section{Managing Your Cart}
+
+\subsection{Viewing Cart Contents}
+
+Navigate to the Cart tab to view:
+\begin{itemize}[leftmargin=*]
+    \item All added items
+    \item Individual prices
+    \item Selected customizations
+    \item Current quantities
+    \item Total order price
+\end{itemize}
+
+\subsection{Modifying Cart Items}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Increase Quantity} -- Tap the + button
+    \item \textbf{Decrease Quantity} -- Tap the - button
+    \item \textbf{Remove Item} -- Tap the trash icon
+\end{itemize}
+
+\subsection{Proceeding to Checkout}
+
+\begin{enumerate}[leftmargin=*]
+    \item Review cart contents
+    \item Verify total price
+    \item Tap "Proceed to Checkout"
+    \item Complete order placement
+\end{enumerate}
+
+\section{Profile Management}
+
+\subsection{Viewing Profile}
+
+Navigate to the Profile tab to access:
+\begin{itemize}[leftmargin=*]
+    \item User avatar (auto-generated from initials)
+    \item Full name
+    \item Email address
+    \item Account information
+\end{itemize}
+
+\subsection{Logging Out}
+
+\begin{enumerate}[leftmargin=*]
+    \item Navigate to Profile tab
+    \item Scroll to bottom
+    \item Tap "Logout" button
+    \item Confirm logout action
+    \item Return to login screen
+\end{enumerate}
+
+% ========================================
+% CHAPTER 8: TROUBLESHOOTING
+% ========================================
+\chapter{Troubleshooting}
+
+\section{Common Issues and Solutions}
+
+\subsection{Expo Go Connection Issues}
+
+\textbf{Problem:} Expo Go app not connecting to development server
+
+\textbf{Solutions:}
+\begin{enumerate}[leftmargin=*]
+    \item Verify phone and computer are on the same WiFi network
+    \item Temporarily disable firewall on development machine
+    \item Try tunnel mode: \texttt{expo start --tunnel}
+    \item Restart Expo Go application
+    \item Clear Expo Go cache
+\end{enumerate}
+
+\subsection{Appwrite Authentication Errors}
+
+\textbf{Problem:} Receiving 401 Unauthorized errors
+
+\textbf{Solutions:}
+\begin{enumerate}[leftmargin=*]
+    \item Verify \texttt{.env} configuration contains correct IDs
+    \item Check Appwrite collection permissions:
+    \begin{itemize}
+        \item Role: Any
+        \item Permissions: Read, Create, Update
+    \end{itemize}
+    \item Ensure Email/Password authentication is enabled in Appwrite console
+    \item Verify Project ID matches your Appwrite project
+\end{enumerate}
+
+\begin{warningbox}
+Incorrect permissions are the most common cause of 401 errors. Always verify collection-level permissions in the Appwrite console.
+\end{warningbox}
+
+\subsection{Module Not Found Errors}
+
+\textbf{Problem:} Application crashes with "Module not found" errors
+
+\textbf{Solutions:}
+\begin{lstlisting}[language=bash]
+# Clear cache and reinstall dependencies
+rm -rf node_modules package-lock.json
+npm install
+npx expo start --clear
+\end{lstlisting}
+
+\subsection{Image Loading Failures}
+
+\textbf{Problem:} Food images not displaying
+
+\textbf{Solutions:}
+\begin{enumerate}[leftmargin=*]
+    \item Check Appwrite Storage bucket permissions (Any role: Read)
+    \item Verify image URLs are valid and accessible
+    \item Confirm correct Bucket ID in \texttt{.env} file
+    \item Check network connectivity
+\end{enumerate}
+
+\subsection{Performance Issues}
+
+\textbf{Problem:} Application running slowly or lagging
+
+\textbf{Solutions:}
+\begin{enumerate}[leftmargin=*]
+    \item Enable production mode optimizations
+    \item Clear application cache
+    \item Reduce image sizes in database
+    \item Optimize search debounce timing
+    \item Check for memory leaks in custom components
+\end{enumerate}
+
+\section{Getting Additional Help}
+
+If issues persist after trying the solutions above, consult these resources:
+
+\begin{itemize}[leftmargin=*]
+    \item \faBook~\href{https://docs.expo.dev/}{Expo Documentation}
+    \item \faWrench~\href{https://appwrite.io/docs}{Appwrite Documentation}
+    \item \faComments~\href{https://reactnative.dev/community/overview}{React Native Community}
+\end{itemize}
+
+% ========================================
+% CHAPTER 9: FUTURE ROADMAP
+% ========================================
+\chapter{Future Roadmap}
+
+\section{Planned Enhancements}
+
+The following features are planned for future releases:
+
+\subsection{Version 2.0 Features}
+
+\begin{itemize}[leftmargin=*]
+    \item \faCreditCard~\textbf{Payment Integration} -- Stripe and PayPal support
+    \item \faMapMarkerAlt~\textbf{Location Services} -- Restaurant selection based on user location
+    \item \faTruck~\textbf{Order Tracking} -- Real-time delivery status updates
+    \item \faStar~\textbf{Reviews \& Ratings} -- User feedback system
+    \item \faGift~\textbf{Loyalty Program} -- Rewards for frequent customers
+    \item \faBell~\textbf{Push Notifications} -- Order updates and promotions
+    \item \faMoon~\textbf{Dark Mode} -- Enhanced visual experience
+    \item \faGlobe~\textbf{Internationalization} -- Multi-language support
+    \item \faChartBar~\textbf{Order History} -- Detailed analytics and reordering
+    \item \faRobot~\textbf{AI Recommendations} -- Personalized food suggestions
+\end{itemize}
+
+\subsection{Technical Improvements}
+
+\begin{itemize}[leftmargin=*]
+    \item Enhanced caching strategies
+    \item Offline mode support
+    \item Progressive web app (PWA) capabilities
+    \item Advanced analytics integration
+    \item Automated testing suite
+    \item CI/CD pipeline implementation
+\end{itemize}
+
+\begin{keypointbox}
+The roadmap prioritizes features that enhance user experience while maintaining the application's performance and reliability standards.
+\end{keypointbox}
+
+% ========================================
+% CHAPTER 10: CONCLUSION
+% ========================================
+\chapter{Conclusion}
+
+\section{Summary}
+
+The Fast Food Ordering Application represents a modern approach to mobile food delivery platforms, combining cutting-edge technologies with thoughtful user experience design. By leveraging React Native for cross-platform development and Appwrite for backend services, the application delivers a robust, scalable solution suitable for both small-scale deployments and enterprise-level operations.
+
+\section{Key Achievements}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Cross-Platform Compatibility} -- Single codebase runs on iOS, Android, and Web
+    \item \textbf{Modern Architecture} -- Clean separation of concerns with component-based design
+    \item \textbf{Secure Authentication} -- Industry-standard security practices
+    \item \textbf{Scalable Backend} -- Appwrite BaaS eliminates infrastructure concerns
+    \item \textbf{Excellent UX} -- Intuitive interface with smooth animations
+    \item \textbf{Type Safety} -- TypeScript ensures code quality and maintainability
+\end{itemize}
+
+\section{Best Practices Demonstrated}
+
+This application exemplifies several software engineering best practices:
+
+\begin{definitionbox}[title={\faBook~Best Practices}]
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Component Reusability} -- DRY principle throughout codebase
+    \item \textbf{State Management} -- Centralized state with Zustand
+    \item \textbf{Code Quality} -- ESLint and Prettier for consistency
+    \item \textbf{Documentation} -- Comprehensive technical documentation
+    \item \textbf{Environment Configuration} -- Proper secrets management
+    \item \textbf{Error Handling} -- Graceful degradation and user feedback
+\end{itemize}
+\end{definitionbox}
+
+\section{Final Thoughts}
+
+The Fast Food Ordering Application serves as both a functional product and an educational reference for modern mobile development. Its architecture, technology choices, and implementation patterns can guide developers building similar applications or expanding into the food delivery market.
+
+With a solid foundation in place and an ambitious roadmap ahead, this application is well-positioned for growth and enhancement. The modular design ensures that new features can be added efficiently while maintaining code quality and performance standards.
+
+\begin{successbox}
+This project demonstrates that with the right tools and architecture, developers can create production-ready applications that compete with commercial products while maintaining clean, maintainable code.
+\end{successbox}
+
+\vfill
+
+\begin{center}
+\Large\textbf{Made with \textcolor{warningred}{\faHeart} using React Native \& Appwrite}
+
+\vspace{1cm}
+
+\textit{Documentation Author: Mausam Kar}
+
+\vspace{0.5cm}
+
+\today
+\end{center}
+
+\end{document}
